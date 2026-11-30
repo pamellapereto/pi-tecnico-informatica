@@ -3,7 +3,6 @@ import EmpresaController from "../controllers/empresaController.js";
 import RecrutadorController from "../controllers/recrutadorController.js";
 import AuthMiddleware from "../middlewares/authMiddleware.js";
 import EmpresaMiddleware from "../middlewares/empresaMiddleware.js";
-import AdministradorMiddleware from "../middlewares/administradorMiddleware.js";
 
 const router = Router();
 

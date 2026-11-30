@@ -10,7 +10,8 @@ class UnidadeModel {
             nome_fantasia: dados.nome_fantasia,
             cnpj: dados.cnpj,
             tipo_unidade: dados.tipo_unidade
-        }).select().single();
+        }).select().single(); 
+        /*Ao cadastrar um objeto na entidade, retorna os dados por meio de um select; entre estes dados, a chave primária*/
         if (error) {
             throw error;
         }

@@ -14,6 +14,8 @@ class EmpresaService {
         const {
             nome_fantasia,
             cnpj,
+            /*tipo_unidade se for filial, o usuário informa => construir todas as camadas da classe Unidade (routes, 
+            controller, service, model*/
             endereco
         } = unidade; /*Desestruturacao do objeto unidade com novos dados a serem informados pelo usuario
         (a primeira unidade é necessariamente matriz, portanto não é o usuario que informa */

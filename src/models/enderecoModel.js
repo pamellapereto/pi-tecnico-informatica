@@ -11,7 +11,12 @@ class EnderecoModel {
         error
       } = await connAdmin.from("endereco").insert({
         logradouro: dados.logradouro,
-        //numero, complemento, bairro, cidade, estado, cep
+        numero: dados.numero,
+        complemento: dados.complemento,
+        bairro: dados.bairro,
+        cidade: dados.cidade,
+        estado: dados.estado,
+        cep: dados.cep
       }).select().single();
 
         if (error) {
@@ -22,7 +27,10 @@ class EnderecoModel {
     static async excluir(id_endereco) {
         const {
             error
-        } = await connAdmin/*CONTINUAR*/
+        } = await connAdmin.from("endereco").delete().eq("id_endereco", id_endereco);
+        if (error) {
+          throw error;
+        }
     }
 }
 export default EnderecoModel;
