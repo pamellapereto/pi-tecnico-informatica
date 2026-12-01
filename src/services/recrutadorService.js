@@ -1,34 +1,34 @@
 import RecrutadorModel from "../models/recrutadorModel.js";
+import EmpresaModel from "../models/empresaModel.js";
 
 class RecrutadorService {
     static async completarPerfil(id_usuario, dados) {
         const {
-            cargo,
-            id_empresa
+            cargo
         } = dados;
-
-        if (!cargo || !id_empresa) {
-            throw new Error(`Todos os campos são obrigatórios!`);
-        }
 
         const cargoLimpo = cargo.trim();
 
         if (!cargoLimpo) {
-            throw new Error(`Todos os campos são obrigatórios!`);
+            throw new Error(`Cargo do recrutador é obrigatório!`);
         }
 
-        const recrutadorExistente =
-            await RecrutadorModel.buscarPorUsuario(id_usuario);
-
-        if (recrutadorExistente) {
-            throw new Error(`O perfil desse recrutador já foi cadastrado!`);
+        const empresaExistente = await EmpresaModel.buscarPorUsuarioPerfilEmpresa(id_usuario);
+        if (!empresaExistente) {
+            throw new Error(`Empresa não encontrada!`);
         }
+        // const recrutadorExistente =
+        //     await RecrutadorModel.buscarPorUsuario(id_usuario);
+
+        // if (recrutadorExistente) {
+        //     throw new Error(`O perfil desse recrutador já foi cadastrado!`);
+        // }
 
         const recrutador = await RecrutadorModel.criar(
             id_usuario,
+            empresaExistente.id_empresa,
             {
                 cargo: cargoLimpo,
-                id_empresa
             }
         );
 
