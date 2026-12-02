@@ -52,12 +52,6 @@ create table if not exists senac_gastronomia.turma (
     references senac_gastronomia.curso(id_curso),
   ativo boolean default true
 );
-create table if not exists senac_gastronomia.turma_docente (
-  fk_turma int not null
-    references senac_gastronomia.turma(id_turma),
-  fk_docente uuid not null
-    references senac_gastronomia.usuario(id_usuario)
-);
 
                           /*Para vocês SEMPRE É public.turma_docente*/
 create table if not exists senac_gastronomia.turma_docente (
